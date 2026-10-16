@@ -2567,3 +2567,63 @@ WHERE dummy.address_id=subquery.address_id;
 //Cambios a solicitud de la SEñor Rita
 ALTER TABLE bussines
 ALTER COLUMN "bussSunatPass" TYPE VARCHAR(30);
+
+
+
+/*Agregando fomrulario 2026-10-10*/
+
+
+CREATE TABLE quote_requests (
+    "quoteReqId" BIGSERIAL PRIMARY KEY, 
+    "quoteReqFullName"           VARCHAR(100) NOT NULL,
+    "quoteReqMobilePhone"        VARCHAR(15)      NOT NULL, 
+    "quoteReqCompanyName"        VARCHAR(150),
+    "quoteReqEmail"              VARCHAR(150),
+    "quoteReqServiceInterest"    VARCHAR(50)  NOT NULL,
+    "quoteReqMonthlyInvoices"    VARCHAR(200),
+    "quoteReqMessage"            TEXT,
+    "quoteReqDataConsent"        BOOLEAN      NOT NULL, 
+    "quoteReqRegDate" timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "quoteReqState" int DEFAULT 1, /*1=Pendiente , 2=Asignarme, 3=Atendido*/
+    "quoteReqStateDate" timestamp,
+    "quoteAssignedToTellId" BIGINT,
+    "quoteReqComment" TEXT, 
+    "created_by" BIGINT,
+    "updated_by" BIGINT,
+    "updated_at" timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "created_at" timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+    FOREIGN KEY ("quoteAssignedToTellId") REFERENCES teller("tellId")
+
+);
+
+CREATE TABLE page_interactions (
+    "pagIntId"              BIGSERIAL PRIMARY KEY,
+    "pagIntEventName"      VARCHAR(50)  NOT NULL,
+    "pagIntOccurredAt"     TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    "pagIntSessionId"      UUID         NOT NULL,
+    "pagIntPath"       TEXT         NOT NULL,
+    "pagIntElementOrigin"  VARCHAR(100),
+    "pagIntService"         VARCHAR(100),
+    "pagIntUtmSource"      VARCHAR(255),
+    "pagIntUtmMedium"      VARCHAR(255),
+    "pagIntUtmCampaign"    VARCHAR(255),
+    "pagIntReferrerDomain" VARCHAR(255),
+    "pagIntDurationSeconds"  INTEGER,
+    "pagIntConsent"         BOOLEAN      NOT NULL DEFAULT FALSE, 
+
+    "created_by" BIGINT,
+    "updated_by" BIGINT,
+    "updated_at" timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "created_at" timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP 
+);
+
+CREATE INDEX idx_page_interactions_session_id
+    ON page_interactions ("pagIntSessionId");
+
+CREATE INDEX idx_page_interactions_event_occurred
+    ON page_interactions ("pagIntEventName", "pagIntOccurredAt");
+
+CREATE INDEX idx_page_interactions_occurred_at
+    ON page_interactions ("pagIntOccurredAt");
+
+

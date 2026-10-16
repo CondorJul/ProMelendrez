@@ -25,10 +25,13 @@ use App\Http\Controllers\API\v1\PeriodController;
 use App\Http\Controllers\API\v1\DBusinessPeriodController;
 use App\Http\Controllers\API\v1\DebtsAndPaidsController;
 use App\Http\Controllers\API\v1\DoneByMonthController;
+use App\Http\Controllers\API\v1\LandingPageController;
 use App\Http\Controllers\API\v1\MailController;
+use App\Http\Controllers\API\v1\PageInteractionsController;
 use App\Http\Controllers\API\v1\PaymentController;
 use App\Http\Controllers\API\v1\PaymentMethodController;
 use App\Http\Controllers\API\v1\PeriodPaymentController;
+use App\Http\Controllers\API\v1\QuoteRequestController;
 use App\Http\Controllers\API\v1\ReportsController;
 use App\Http\Controllers\API\v1\ServicesController;
 use App\Http\Controllers\API\v1\ServiceProvidedController;
@@ -401,3 +404,18 @@ Route::get('/v1/send-mail-test/{mail}', [MailController::class, 'sendMail']);
 Route::get('/v1/send-mail-test2', function () {
     return view('mails.test', ['name' => 'James']);
 });
+
+
+/* Registrar invitaciones de landing page - quote requests */
+Route::post('/v1/quote-requests', [QuoteRequestController::class, 'store']);
+Route::get('/v1/quote-requests', [QuoteRequestController::class, 'all'])->middleware(['auth:sanctum']);
+Route::get('/v1/quote-requests/count-by-state', [QuoteRequestController::class, 'getCountByState'])->middleware(['auth:sanctum']);
+Route::put('/v1/quote-requests/{id}', [QuoteRequestController::class, 'update'])->middleware(['auth:sanctum']);
+
+
+
+/**Page Interactions */
+Route::post('/v1/page-interactions', [PageInteractionsController::class, 'store']);
+
+/*Landing Page */
+Route::get('/v1/landing-page/professionals', [LandingPageController::class, 'getProfessionals']);
