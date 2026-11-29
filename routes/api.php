@@ -191,6 +191,8 @@ Route::put('v1/business/upd-bussData', [BusinessController::class, 'updateBusine
 Route::put('v1/business/upd-perData', [BusinessController::class, 'updatePersonData'])->middleware(['auth:sanctum']);;
 Route::put('v1/business/upd-afiData', [BusinessController::class, 'updateAfiliationData'])->middleware(['auth:sanctum']);;
 Route::put('v1/business/upd-adiData', [BusinessController::class, 'updateAditionalData'])->middleware(['auth:sanctum']);;
+Route::put('v1/business/upd-conData', [BusinessController::class, 'updateConnectedServicesData'])->middleware(['auth:sanctum']);;
+
 
 Route::delete('v1/business/{bussId}', [BusinessController::class, 'destroy'])->middleware(['auth:sanctum']);
 
@@ -419,3 +421,4 @@ Route::post('/v1/page-interactions', [PageInteractionsController::class, 'store'
 
 /*Landing Page */
 Route::get('/v1/landing-page/professionals', [LandingPageController::class, 'getProfessionals']);
+

@@ -2627,3 +2627,14 @@ CREATE INDEX idx_page_interactions_occurred_at
     ON page_interactions ("pagIntOccurredAt");
 
 
+/*Cambios 15/10/2026*/
+ALTER TABLE bussines
+ADD COLUMN "bussSunatClientId"  VARCHAR(100);
+
+ALTER TABLE bussines 
+ADD COLUMN "bussSunatClientSecret" VARCHAR(100);
+
+ALTER TABLE bussines
+ADD COLUMN "bussSunatTestPassed" BOOLEAN DEFAULT FALSE; 
+
+

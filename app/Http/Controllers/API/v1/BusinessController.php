@@ -9,6 +9,7 @@ use App\Http\Requests\business\ExistRucRequest;
 use App\Http\Requests\business\updAdiDataRequest;
 use App\Http\Requests\business\updAfiDataRequest;
 use App\Http\Requests\business\updBussDataRequest;
+use App\Http\Requests\business\updConDataRequest;
 use App\Http\Requests\business\updPerDataRequest;
 use Illuminate\Http\Request;
 use App\Models\Business;
@@ -296,6 +297,29 @@ class BusinessController extends Controller
         return response()->json([
             'res' => true,
             'msg' => 'Datos Adicionales Actualizado',
+            'data' => Business::where('bussId', $request->bussId)->get()
+        ], 200);
+    }
+
+
+    
+    
+    public function updateConnectedServicesData(updConDataRequest $request)
+    {
+        $adiData = Business::where('bussId', $request->bussId)->first();
+
+        \LogActivity::add($request->user()->email.' ha actualizado los datos de servicios conectados(sunat y otros) de cliente con id '.$adiData->bussId,json_encode($adiData), json_encode($request->all()));
+
+
+        $adiData->bussSunatClientId = $request->sunat['bussSunatClientId'];
+        $adiData->bussSunatClientSecret = $request->sunat['bussSunatClientSecret'];
+        $adiData->bussSunatTestPassed = $request->sunat['bussSunatTestPassed'];
+
+
+        $adiData->save();
+        return response()->json([
+            'res' => true,
+            'msg' => 'Datos de Servicios Conectados Actualizado',
             'data' => Business::where('bussId', $request->bussId)->get()
         ], 200);
     }

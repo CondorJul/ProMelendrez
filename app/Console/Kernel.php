@@ -16,6 +16,10 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+        // Migración de tickets
+        $schedule->command('tickets:migrate 1')
+        ->dailyAt('01:00')
+        ->withoutOverlapping();
     }
 
     /**
